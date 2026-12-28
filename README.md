@@ -67,7 +67,7 @@ The first complete version was measured, its weak points were listed, and the se
 | | First version | This version |
 |---|---|---|
 | Size | 52 × 38 mm | **48 × 40 mm** |
-| Worst voltage drop on the 3.3 V tracks | 23.3 mV | **10.2 mV** |
+| Worst voltage drop on the 3.3 V tracks | 23.3 mV | **9.5 mV** |
 | SD clock length | 12.5 mm | **10.8 mm** |
 | SD clock without ground beneath | 0.15 mm | **0.04 mm** |
 | Ground vias | 160 | **185** |

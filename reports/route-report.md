@@ -5,7 +5,7 @@ Every net, checked from copper shapes against the schematic. Lengths and gaps in
 | Net | Pins | Result | F.Cu | B.Cu | Vias | Narrowest track | Smallest gap to other copper |
 |---|---|---|---|---|---|---|---|
 | +1V35 | 2 | ok | 1.5 | 0.0 | 0 | 0.30 | 0.20 (unconnected-(U1-PA27{slash}RTC_OUT{slash}A0_0-Pad47)) |
-| +3V3 | 30 | ok | 98.7 | 10.8 | 8 | 0.20 | 0.15 (/INT2_IMU) |
+| +3V3 | 30 | ok | 99.7 | 10.8 | 8 | 0.20 | 0.15 (/INT2_IMU) |
 | +VBUS | 8 | ok | 9.9 | 11.2 | 3 | 0.30 | 0.20 (/USBCC2) |
 | +VBUSF | 5 | ok | 7.9 | 0.0 | 0 | 0.60 | 0.20 (GND) |
 | /BSL_INVOKE | 3 | ok | 7.7 | 0.0 | 0 | 0.20 | 0.20 (/SD_MOSI) |

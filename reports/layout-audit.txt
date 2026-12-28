@@ -1,7 +1,7 @@
 board 48.1 x 40.1 mm, bottom GND pieces 1, bottom GND covers 87% of board; top GND pieces 23
 net                         top   bottom  vias  worst GND-via dist  ground missing under top track  min width
 +1V35                         1.5   0.0    0    0.00               0.03 mm              0.30
-+3V3                         98.7  10.8    8    2.10              13.93 mm              0.20
++3V3                         99.7  10.8    8    2.10              13.93 mm              0.20
 +VBUS                         9.9  11.2    3    2.58               1.48 mm              0.30
 +VBUSF                        7.9   0.0    0    0.00               0.00 mm              0.60
 /BSL_INVOKE                   7.7   0.0    0    0.00               1.47 mm              0.20
