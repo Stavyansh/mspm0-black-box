@@ -49,6 +49,7 @@ Two layers are enough here because the bottom is almost all ground: one connecte
 - **SD clock:** 10.8 mm, top layer only, no vias, ground beneath all but 0.04 mm of it.
 - **Crystal:** top layer only, ground beneath all of both tracks.
 - **GPS antenna line:** 1.3 mm wide for 50 Ω, straight from the module to the connector, fenced with ground vias.
+- **Power tracks:** 5 V runs at 0.6 mm from the USB connector to the regulator, and the 3.3 V main track is 0.5 mm. Branches narrow to 0.2 mm near the chips, because their pins are too close together for a wide track. No part has more than 5 mm of narrow track in its supply path, so this adds little resistance: the worst calculated drop on 3.3 V is 9.5 mV.
 - **Capacitors:** the 470 nF ones sit 0.8 to 1.3 mm from the chip pins they serve in most places ([all distances](reports/cap-distances.txt)).
 - **Motion sensor:** 23 mm from the regulator, the main heat source.
 - **Connectors:** USB-C and SMA are each centred on their edge.

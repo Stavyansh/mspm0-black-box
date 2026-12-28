@@ -3887,7 +3887,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.exar.com/content/document.ashx?id=22106&languageid=1033&type=Datasheet&partnumber=SPX3819&filename=SPX3819.pdf&part=SPX3819"
+		(property "Datasheet" "https://www.maxlinear.com/ds/spx3819.pdf"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
