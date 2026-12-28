@@ -1,0 +1,24 @@
+* active antenna feed: VCC_RF (3.2 V) -> R17 10R -> C19 10n -> L1 27n -> 50 ohm line
+VRF vrf 0 3.2
+R17 vrf n1 10
+C19 n1 n2 10n
+LC19 n2 0 0.6n
+L1 n1 rf 27n
+CL1 n1 rf 0.09p
+CB rf src 1u
+RS src s 50
+VS s 0 0 AC 2
+RL rfl 0 50
+CB2 rf rfl 1u
+IANT rf 0 DC 0
+.control
+op
+dc IANT 0 55m 5m
+meas dc v20 FIND v(rf) AT=20m
+meas dc v50 FIND v(rf) AT=50m
+ac dec 200 100meg 3g
+meas ac gain FIND vdb(rfl) AT=1575.42meg
+alter IANT dc = 0
+quit
+.endc
+.end

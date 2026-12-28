@@ -1,0 +1,17 @@
+* plugging in USB: 5 V through a cable (0.25 ohm, 0.8 uH) into C7 + C8 + C9 (nominal values, worst case)
+VUSB src 0 PWL(0 0 10u 0 30u 5)
+RCBL src c1 0.25
+LCBL c1 vbus 0.8u
+CC7 vbus 0 470n
+RR4 vbus vf 36m
+CC8 vf 0 470n
+RC9 vf c9 5m
+CC9 c9 0 10u
+RL vf 0 1k
+.control
+tran 20n 300u
+meas tran vbus_peak MAX v(vf) from=0 to=300u
+meas tran inrush_peak MAX i(LCBL) from=0 to=300u
+quit
+.endc
+.end

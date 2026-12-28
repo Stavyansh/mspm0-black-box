@@ -1,0 +1,24 @@
+# KiCad working files
+*.lck
+*.kicad_prl
+*-backups/
+.history/
+fp-info-cache
+*.pre-*
+~*
+
+# downloaded datasheets (copyright of their makers)
+datasheets/*.pdf
+
+# tool output
+__pycache__/
+.ruff_cache/
+tools/layout/build/
+tools/layout/place
+tools/layout/route
+tools/layout/parts.txt
+tools/layout/netlist.xml
+tools/layout/trial/
+tools/layout/search_*/
+sim/gps_line/runs/
+.omc/

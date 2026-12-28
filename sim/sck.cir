@@ -1,0 +1,17 @@
+* SD clock: PB18 (standard-drive, 3.5 ns edge into 20 pF, about 60 ohm) -> 0.2 mm track -> card
+* track: 100 ohm, 6 ps/mm. Card input 10 pF maximum + 1 pF socket.
+.param len=11
+VDRV d 0 PULSE(0 3.3 5n 2.2n 2.2n 29n 62.5n)
+RDRV d a 60
+CPAD a 0 3p
+T1 a 0 b 0 Z0=100 TD={len*6p}
+CCARD b 0 11p
+.control
+tran 20p 260n
+meas tran hi MAX v(b) from=130n to=250n
+meas tran lo MIN v(b) from=130n to=250n
+meas tran trise TRIG v(b) VAL=0.66 RISE=2 TARG v(b) VAL=2.64 RISE=2
+meas tran vh_time TRIG v(b) VAL=2.0625 RISE=2 TARG v(b) VAL=2.0625 FALL=2
+quit
+.endc
+.end

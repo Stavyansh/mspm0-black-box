@@ -1,0 +1,37 @@
+* MSPM0G3507 black box: 3.3 V rail with card-write bursts, GPS and MCU load steps
+* The LDO is a GENERIC behavioural model, not the vendor's: treat results as an estimate.
+* regulator = 3.3 V behind 50 mohm (worse than the 0.2 % datasheet load regulation) and 80 nH (100 kHz bandwidth)
+.param rj3=45m ru5=60m ru1=60m ru4=60m
+VREG r 0 DC 3.3
+RREG r r2 50m
+LREG r2 o2 80n
+RC10 o2 c10 5m
+CC10 c10 0 8u
+RJ o2 sd {rj3}
+RC15 sd c15 5m
+CC15 c15 0 8.4u
+RU5 o2 gps {ru5}
+RC17 gps c17 5m
+CC17 c17 0 8.4u
+RU1 o2 mcu {ru1}
+RC1 mcu c1a 5m
+CC1 c1a 0 8.4u
+RU4 o2 uart {ru4}
+RC12 uart c12 5m
+CC12 c12 0 840n
+* loads: card 200 mA write bursts, GPS+antenna 45 mA with 100 mA peaks, MCU 15-30 mA, UART 12 mA
+ISD sd 0 PULSE(0.5m 200m 1m 1u 1u 0.8m 2m)
+IGPS gps 0 PULSE(45m 100m 1.2m 1u 1u 200u 1m)
+IMCU mcu 0 PULSE(15m 30m 1.05m 100n 100n 50u 100u)
+IUART uart 0 12m
+.control
+tran 500n 3m
+meas tran gps_min MIN v(gps) from=0.5m to=3m
+meas tran gps_max MAX v(gps) from=0.5m to=3m
+meas tran sd_min MIN v(sd) from=0.5m to=3m
+meas tran sd_max MAX v(sd) from=0.5m to=3m
+meas tran mcu_min MIN v(mcu) from=0.5m to=3m
+meas tran mcu_max MAX v(mcu) from=0.5m to=3m
+quit
+.endc
+.end

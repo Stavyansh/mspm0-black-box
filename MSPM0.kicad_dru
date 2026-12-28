@@ -1,0 +1,26 @@
+(version 1)
+
+# CH340E (MSOP-10) and LSM6DS3 (LGA-14) have 0.15 mm between their own pads.
+(rule "fine_pitch_pads"
+	(condition "A.memberOfFootprint('U4') || A.memberOfFootprint('U6') || B.memberOfFootprint('U4') || B.memberOfFootprint('U6')")
+	(constraint clearance (min 0.15mm)))
+
+# The SMA is an edge-launch part: its pads run right up to the board edge by design.
+(rule "sma_edge_launch"
+	(condition "A.memberOfFootprint('J4') || B.memberOfFootprint('J4')")
+	(severity ignore)
+	(constraint edge_clearance (min 0mm)))
+
+# USB-C and microSD sit on the board edge, so their solder tabs come closer than 0.5 mm.
+(rule "edge_connectors"
+	(condition "A.memberOfFootprint('J1') || A.memberOfFootprint('J3') || B.memberOfFootprint('J1') || B.memberOfFootprint('J3')")
+	(constraint edge_clearance (min 0.2mm)))
+
+# Ground pads each have their own track and via, so one thermal spoke is enough on top of that.
+(rule "thermal_spokes"
+	(constraint min_resolved_spokes 1))
+
+# GCT's own USB4105 land pattern puts the locating pegs 0.19 mm from the ground pads.
+(rule "usb_c_locating_pegs"
+	(condition "A.memberOfFootprint('J1') && B.memberOfFootprint('J1')")
+	(constraint hole_clearance (min 0.19mm)))

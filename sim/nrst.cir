@@ -1,0 +1,10 @@
+* reset pin: R2 5k1 pull-up, C4 470n; 3.3 V rail rising in 0.3 ms
+VDD vdd 0 PWL(0 0 0.1m 0 0.4m 3.3)
+R2 vdd nrst 5.1k
+C4 nrst 0 470n
+.control
+tran 10u 20m
+meas tran t_high TRIG v(vdd) VAL=1.62 RISE=1 TARG v(nrst) VAL=2.31 RISE=1
+quit
+.endc
+.end
