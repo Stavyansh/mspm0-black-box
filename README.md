@@ -26,7 +26,7 @@ flowchart LR
 - **Five test points:** 5 V, 3.3 V, GND, reset and bootloader entry.
 - **No battery.** The board records only while USB power is present.
 
-| | |
+| What | Where |
 |---|---|
 | Schematic | [PDF](images/schematic.pdf), [main sheet](images/schematic-1.png), [peripherals sheet](images/schematic-2.png) |
 | Board | [top](images/top.png), [bottom](images/bottom.png), [copper layers](images/copper.png) |
@@ -43,7 +43,7 @@ Open `MSPM0.kicad_pro` in KiCad 10.
 
 *Left: top copper. Right: bottom copper, seen through the board.*
 
-Two layers are enough here because the bottom is kept as one unbroken ground area, with only short crossings cut into it. Every signal then has ground close beneath it for its return current.
+Two layers are enough here because the bottom is almost all ground: one connected piece covering 87 % of the board, with only short crossings cut into it. The fast and sensitive signals keep that ground directly beneath them for their return current. Slower ones cross the cuts, at worst for 6.9 mm in total (GPS serial line, [all nets](reports/layout-audit.txt)).
 
 - **SD clock:** 10.8 mm, top layer only, no vias, ground beneath all but 0.04 mm of it.
 - **Crystal:** top layer only, ground beneath all of both tracks.
@@ -134,7 +134,7 @@ Less than 0.4 % of the signal power is reflected in every case, so the line is w
 python3 tools/verify_routes.py MSPM0.kicad_pcb   # route check
 python3 sim/run.py                               # all circuit simulations
 sim/gps_line/run.sh                              # antenna line, needs Docker
-tools/layout/build.sh                            # rebuild the board from the saved placement and routes
+tools/layout/build.sh                            # rebuild the board and check it
 datasheets/get_datasheets.sh                     # download the datasheets
 ```
 
