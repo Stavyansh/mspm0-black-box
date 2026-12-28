@@ -152,6 +152,7 @@ python3 tools/verify_routes.py MSPM0.kicad_pcb   # route check
 python3 sim/run.py                               # all circuit simulations
 sim/gps_line/run.sh                              # antenna line, needs Docker
 tools/layout/build.sh                            # rebuild the board and check it
+tools/render.sh                                  # the 3D pictures in images/
 datasheets/get_datasheets.sh                     # download the datasheets
 ```
 

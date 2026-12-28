@@ -14,6 +14,8 @@ Written for this board. They use KiCad's own Python module (`pcbnew`) and `kicad
 
 The latest output is in [reports/](../reports).
 
+[render.sh](render.sh) makes the 3D pictures in [images/](../images). The board colour comes from [render-config/](render-config), not from the board file.
+
 ## Placement and routing search
 
 | File in `layout/` | What it does |
