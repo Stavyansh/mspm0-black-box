@@ -11977,7 +11977,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.mpja.com/download/35227cpdata.pdf"
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/5/0/a/8/5/CH340DS1.PDF"
 			(at 31.75 95.25 0)
 			(hide yes)
 			(show_name no)

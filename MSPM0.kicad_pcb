@@ -928,7 +928,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mpja.com/download/35227cpdata.pdf"
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/5/0/a/8/5/CH340DS1.PDF"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)

@@ -30,6 +30,7 @@ flowchart LR
 |---|---|
 | Schematic | [PDF](images/schematic.pdf), [main sheet](images/schematic-1.png), [peripherals sheet](images/schematic-2.png) |
 | Board | [top](images/top.png), [bottom](images/bottom.png), [copper layers](images/copper.png) |
+| Gerbers | [mspm0-black-box-gerbers.zip](fabrication/mspm0-black-box-gerbers.zip), see [board settings](#gerbers) |
 | Parts | [bom.csv](bom.csv): 20 different parts |
 | Datasheets | [datasheets/](datasheets/README.md): every document, with links and the pages used |
 | Simulations | [sim/](sim/README.md) |
@@ -87,6 +88,7 @@ The smaller size and centred connectors cost some extra bottom-layer track and f
 | KiCad design rules, unrouted connections, match with the schematic | 0, 0 and 0 problems |
 | KiCad electrical rules | 1 known false alarm, 3 warnings ¹ |
 | Independent route check | pass: 226 pins, 77 nets |
+| Gerber and drill files, read back and compared with the schematic | pass: 77 nets, no shorts or breaks |
 
 ¹ The CH340E symbol marks its V3 pin as a power output. At 3.3 V that pin must be tied to the supply (CH340 datasheet, p. 4), so KiCad reports two outputs joined together.
 
@@ -127,6 +129,20 @@ Less than 0.4 % of the signal power is reflected in every case, so the line is w
 - **The antenna supply has no short-circuit shutdown.** Only a 10 Ω resistor limits the current.
 
 **Firmware rule:** never drive PB14 low while the GPS module starts. Its time pulse pin also selects safe boot mode (u-blox integration manual, p. 29).
+
+## Gerbers
+
+[fabrication/mspm0-black-box-gerbers.zip](fabrication/mspm0-black-box-gerbers.zip) holds copper, solder mask, paste, silkscreen and outline for both sides, plus separate drill files for plated and unplated holes. No board has been ordered from these files.
+
+| Setting | Value |
+|---|---|
+| Layers, size | 2, 48.1 × 40.1 mm |
+| Material | FR-4, 1.6 mm thick (the 50 Ω antenna line depends on this) |
+| Copper | 35 µm (1 oz) |
+| Smallest track and via | 0.2 mm track, 0.3 mm hole in a 0.6 mm pad |
+| Smallest gap | 0.15 mm, between neighbouring pads of the CH340E and the motion sensor |
+| Slots | four plated 0.6 mm slots for the USB-C connector |
+| Vias | covered by solder mask |
 
 ## Repeat it
 
